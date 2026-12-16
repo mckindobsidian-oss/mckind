@@ -116,7 +116,7 @@ const routes = [
 
 function layout([path, label, content, description]) {
   const title = path === '/' ? 'Lakshya Gupta | Chess, Code & Blockwise' : label + ' | Lakshya Gupta'
-  const nav = ([url,name]) => `<a href="${url}" ${path === url ? 'aria-current="page"' : ''}>${name}</a>`
+const nav = ([url,name]) => `<a href="${base}${url}" ${path === url ? 'aria-current="page"' : ''}>${name}</a>`
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -135,7 +135,7 @@ function layout([path, label, content, description]) {
   <link rel="preload" as="font" type="font/woff2" href="${base}/dm-sans.woff2" crossorigin>
   <link rel="stylesheet" href="${base}/style.css">
   <script>
-    if (/^#\\/(about|contact|gallery|youtube|creations)\\/?$/.test(location.hash)) location.replace(location.hash.slice(1))
+    if (/^#\\/(about|contact|gallery|youtube|creations)\\/?$/.test(location.hash)) location.replace('${base}' + location.hash.slice(1))
     try { document.documentElement.dataset.theme = localStorage.theme || 'light' } catch {}
   </script>
   <script src="${base}/main.js" defer></script>
