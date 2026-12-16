@@ -27,6 +27,7 @@ export const achievements = [
   ['daily-rapid-swiss', 'Daily Rapid Swiss', '4th of 11, October 2026'],
   ['cbse-nationals', 'CBSE Nationals', '9th place, 2025'],
   ['haryana-state', 'Haryana State Championship', 'Silver medal, 2023'],
+  ['haryana-state', 'Haryana State Championship', 'Silver medal, 2023'],
   ['website', 'Personal portfolio', 'Website, 2026'],
   ['book-cert', 'Life Beyond Earth', 'BriBooks certificate'],
 ]
