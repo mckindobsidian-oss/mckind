@@ -16,7 +16,7 @@ Use Node.js 20 or newer. From this folder, run `npm ci` once and `npm run dev` t
 
 ## Static hosting
 
-Run `npm run build` to generate `dist/`. Serve its contents at the root of a domain. The site expects `lakshyagupta.qzz.io` from the old portfolio’s GitHub Pages configuration. For a different domain, update `public/CNAME` and `public/robots.txt` before rebuilding. The old hash links redirect to the corresponding pages.
+Run `npm run build` to generate `dist/`. GitHub Actions deploys `dist/` to GitHub Pages at the `/mckind/` project URL. To use a custom domain, change the `site` and `base` constants in `pages.js`, configure the domain in GitHub Pages, and adjust the asset paths. The old hash links redirect to the corresponding pages.
 
 ## Assets
 

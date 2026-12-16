@@ -1,6 +1,13 @@
 const select = selector => document.querySelector(selector)
 const theme = select('#theme')
 const root = document.documentElement
+const base = '/mckind'
+for (const element of document.querySelectorAll('a[href^="/"], img[src^="/"], link[href^="/"], use[href^="/"]')) {
+  for (const attribute of ['href', 'src']) {
+    const value = element.getAttribute(attribute)
+    if (value?.startsWith('/') && !value.startsWith(base + '/')) element.setAttribute(attribute, base + value)
+  }
+}
 theme.setAttribute('aria-pressed', root.dataset.theme === 'dark')
 theme.onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'

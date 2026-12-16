@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs'
 import { email, formKey, profiles, worldChess, projects, videos, photos, achievements } from './content.js'
 
-const site = 'https://' + readFileSync('public/CNAME', 'utf8').trim()
-const icon = name => `<svg aria-hidden="true" class="icon-tabler-${name}"><use href="/tabler.svg#${name}"/></svg>`
+const site = 'https://mckindobsidian-oss.github.io/mckind'
+const base = '/mckind'
+const icon = name => `<svg aria-hidden="true" class="icon-tabler-${name}"><use href="${base}/tabler.svg#${name}"/></svg>`
 const arrow = icon('arrow-up-right')
 const dot = '<span class="dot">.</span>'
 const external = 'target="_blank" rel="noopener noreferrer"'
@@ -16,19 +16,19 @@ const home = `
       <h1>Lakshya<br>Gupta${dot}</h1>
       <p class="lead">I play competitive chess, build apps, and make Minecraft videos on Blockwise.</p>
       <div class="actions">
-        <a class="btn" href="/about/">More about me ${icon('arrow-right')}</a>
-        <a class="btn secondary" href="/creations/">My creations</a>
+        <a class="btn" href="${base}/about/">More about me ${icon('arrow-right')}</a>
+        <a class="btn secondary" href="${base}/creations/">My creations</a>
       </div>
     </div>
-    <img src="/images/knight.webp" width="1254" height="1254" fetchpriority="high" alt="A black knight on a chessboard against an orange sun">
+    <img src="${base}/images/knight.webp" width="1254" height="1254" fetchpriority="high" alt="A black knight on a chessboard against an orange sun">
   </section>
   <nav class="profiles" aria-label="Profiles and email">${profiles.map(profile).join('')}</nav>`
 
 function viewer(items, gallery = false) {
   return `<div class="${gallery ? 'gallery' : 'records'}">
     ${items.map(([image, title, detail, category]) => `
-      <a href="/images/${image}.webp" data-category="${category || ''}">
-        ${gallery ? `<img src="/images/${image}.webp" alt="" loading="lazy">` : ''}
+      <a href="${base}/images/${image}.webp" data-category="${category || ''}">
+        ${gallery ? `<img src="${base}/images/${image}.webp" alt="" loading="lazy">` : ''}
         <strong>${title}</strong><span>${detail}</span>${gallery ? '' : arrow}
       </a>`).join('')}
     </div>
@@ -47,12 +47,12 @@ const about = `
   <section class="split">
     <div>
       ${heading('About me', 'I’m Lakshya, a student, Arena FIDE Master, and self-taught developer. I’ve been playing tournaments since 2023. My goal is to earn the International Master title.')}
-      <p class="lead">Between games I work on <a href="/creations/">Mob</a>, write about space, and share Minecraft videos on <a href="/youtube/">Blockwise</a>.</p>
+      <p class="lead">Between games I work on <a href="${base}/creations/">Mob</a>, write about space, and share Minecraft videos on <a href="${base}/youtube/">Blockwise</a>.</p>
       <div class="inline-links" id="chess-pathway">
         ${[...profiles.slice(0,3), ['World Chess', worldChess]].map(([name,url]) => `<a href="${url}" ${external}>${name} ${arrow}</a>`).join('')}
       </div>
     </div>
-    <img class="portrait" src="/images/lake-selfie.webp" alt="Lakshya Gupta at Brahma Sarovar">
+    <img class="portrait" src="${base}/images/lake-selfie.webp" alt="Lakshya Gupta at Brahma Sarovar">
   </section>
   <dl>${[['Rated tournaments','30+'],['Chess.com rating','1550'],['Lichess rating','1500'],['World Chess rating','1500'],['Peak rated win','1800']].map(([stat,n])=>`<div><dt>${stat}</dt><dd>${n}</dd></div>`).join('')}</dl>
   <h2>Selected achievements</h2>${viewer(achievements)}`
@@ -62,7 +62,7 @@ const creations = `
   <div class="projects">
     ${projects.map(([name, description, image, action, url]) => `
       <article>
-        <img src="/images/${image}.webp" alt="${name}">
+        <img src="${base}/images/${image}.webp" alt="${name}">
         <h2>${name}</h2><p>${description}</p>
         <a class="btn" href="${url}" ${external}>${action} ${arrow}</a>
       </article>`).join('')}
@@ -131,24 +131,24 @@ function layout([path, label, content, description]) {
   <meta property="og:url" content="${site + path}">
   <meta property="og:image" content="${site}/images/knight.webp">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/images/logo.webp">
-  <link rel="preload" as="font" type="font/woff2" href="/dm-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="${base}/images/logo.webp">
+  <link rel="preload" as="font" type="font/woff2" href="${base}/dm-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="${base}/style.css">
   <script>
     if (/^#\\/(about|contact|gallery|youtube|creations)\\/?$/.test(location.hash)) location.replace(location.hash.slice(1))
     try { document.documentElement.dataset.theme = localStorage.theme || 'light' } catch {}
   </script>
-  <script src="/main.js" defer></script>
+  <script src="${base}/main.js" defer></script>
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person', name:'Lakshya Gupta', url:site, sameAs:[...profiles.slice(0,4).map(p=>p[1]),worldChess]})}</script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="brand" href="/"><img width="54" height="54" src="/images/logo.webp" alt="">Lakshya Gupta</a>
+    <a class="brand" href="${base}/"><img width="54" height="54" src="${base}/images/logo.webp" alt="">Lakshya Gupta</a>
     <nav id="menu" aria-label="Main">${routes.slice(0,5).map(nav).join('')}</nav>
     <div class="tools">
       <button id="theme" aria-label="Dark mode">${icon('moon')}${icon('sun')}</button>
-      <a class="btn" href="/contact/">Contact ${arrow}</a>
+      <a class="btn" href="${base}/contact/">Contact ${arrow}</a>
       <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Navigation menu">${icon('menu-2')}${icon('x')}</button>
     </div>
   </header>
@@ -159,5 +159,5 @@ function layout([path, label, content, description]) {
 }
 
 export const pages = Object.fromEntries(routes.map(route => [route[0],layout(route)]))
-pages['/404.html'] = layout(['/404.html','Page not found',`${heading('404', 'This page doesn’t exist.')}<a href="/" class="btn">Back home ${icon('arrow-right')}</a>`,'Page not found'])
-export const sitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(([path])=>`<url><loc>${site + path}</loc></url>`).join('')}</urlset>`
+pages['/404.html'] = layout(['/404.html','Page not found',`${heading('404', 'This page doesn’t exist.')}<a href="${base}/" class="btn">Back home ${icon('arrow-right')}</a>`,'Page not found'])
+export const sitemap = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(([path])=>`<url><loc>${site + base + path}</loc></url>`).join('')}</urlset>`
